@@ -1,12 +1,8 @@
 # PrepCoach – AI-Powered Interview Preparation Platform
 
-\<p align="center">
-&#x20; \<strong>Prepare Smarter. Practice Better. Get Interview Ready.\</strong>
-\</p>
+Prepare Smarter. Practice Better. Get Interview Ready.
 
-\<p align="center">
 &#x20; An AI-powered platform designed to help students and job seekers prepare for technical and behavioural interviews through personalised practice, resume intelligence, performance evaluation and learning roadmaps.
-\</p>
 
 ---
 
