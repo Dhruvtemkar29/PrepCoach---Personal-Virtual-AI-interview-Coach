@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "motion/react";
+import { useTheme } from "../context/ThemeContext";
 import {
     AutoAwesome,
     Menu,
@@ -25,8 +26,11 @@ import {
 } from "@mui/icons-material";
 import ThemeToggle from "../components/common/ThemeToggle";
 
-import heroImage from "../assets/images/Hero-image.png";
-import ctaImage from "../assets/images/cta-bg.png";
+import heroLightImage from "../assets/images/Hero-light.png";
+import heroDarkImage from "../assets/images/Hero-image.png";
+
+import ctaLightImage from "../assets/images/cta.png";
+import ctaDarkImage from "../assets/images/cta-bg.png";
 
 const features = [
     {
@@ -156,6 +160,7 @@ function SectionLabel({ children }) {
 }
 
 function LandingPage() {
+    const { isDark } = useTheme();
     const [menuOpen, setMenuOpen] = useState(false);
     const [activeTestimonial, setActiveTestimonial] = useState(0);
 
@@ -263,6 +268,7 @@ function LandingPage() {
 
             <main>
 
+
                 {/* HERO SECTION */}
                 <section
                     id="home"
@@ -270,7 +276,7 @@ function LandingPage() {
                 >
                     <div className="absolute inset-0">
                         <img
-                            src={heroImage}
+                            src={isDark ? heroDarkImage : heroLightImage}
                             alt="PrepCoach interview preparation"
                             className="h-full w-full object-cover object-center opacity-90"
                         />
@@ -362,6 +368,7 @@ function LandingPage() {
                         </motion.div>
                     </div>
                 </section>
+
 
                 {/* FEATURE SECTION */}
                 <section id="features" className="relative py-28">
@@ -675,6 +682,7 @@ function LandingPage() {
                     </div>
                 </section>
 
+
                 {/* FINAL CTA */}
                 <section className="relative overflow-hidden py-28">
                     <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_100%,rgba(255,46,46,0.16),transparent_65%)]" />
@@ -686,14 +694,23 @@ function LandingPage() {
                         transition={{ duration: 0.8 }}
                         className="relative mx-auto max-w-[1300px] px-5 lg:px-12"
                     >
-                        <div className="relative overflow-hidden rounded-[35px] border border-[#ff2e2e]/20 bg-gradient-to-br from-[#191010] to-[#080808] p-9 text-white sm:p-16">
+                        <div className="relative overflow-hidden rounded-[35px] border border-[#ff2e2e]/20 bg-white p-9 text-[#171717] dark:bg-gradient-to-br dark:from-[#191010] dark:to-[#080808] dark:text-white sm:p-16">
+
+                            {/* Light theme image */}
                             <img
-                                src={ctaImage}
+                                src={isDark ? ctaDarkImage : ctaLightImage}
                                 alt=""
                                 className="absolute inset-0 h-full w-full object-cover"
                             />
 
-                            <div className="absolute inset-0 bg-gradient-to-r from-[#080808]/75 via-[#080808]/25 to-[#080808]/30" />
+                            {/* Theme-based Overlay — ADD HERE */}
+                            <div
+                                className={`absolute inset-0 ${isDark
+                                        ? "bg-gradient-to-r from-[#080808]/75 via-[#080808]/25 to-[#080808]/30"
+                                        : "bg-gradient-to-r from-white/85 via-white/45 to-white/20"
+                                    }`}
+                            />
+
                             <div className="absolute -right-20 -top-20 h-80 w-80 rounded-full bg-red-600/15 blur-[100px]" />
 
                             <div className="relative z-10 max-w-3xl">
@@ -705,7 +722,7 @@ function LandingPage() {
                                     <span className="gradient-text">Level Up?</span>
                                 </h2>
 
-                                <p className="mt-7 max-w-xl text-base leading-8 text-white/60">
+                                <p className="mt-7 max-w-xl text-base leading-8 text-[#333333]/75 dark:text-white/60">
                                     Your next opportunity deserves your best preparation.
                                     Start practicing, understand your performance and keep
                                     improving.
@@ -722,7 +739,7 @@ function LandingPage() {
 
                                     <a
                                         href="#how"
-                                        className="rounded-full border border-white/20 px-8 py-5 font-mono text-xs font-bold tracking-wider text-white/80 transition hover:border-[#ff4444] hover:text-[#ff5555]"
+                                        className="rounded-full border border-black/20 px-8 py-5 font-mono text-xs font-bold tracking-wider text-black/80 transition hover:border-[#ff4444] hover:text-[#ff5555] dark:border-white/20 dark:text-white/80"
                                     >
                                         EXPLORE PROCESS
                                     </a>
@@ -731,6 +748,7 @@ function LandingPage() {
                         </div>
                     </motion.div>
                 </section>
+
             </main>
 
             {/* FOOTER */}
