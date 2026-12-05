@@ -430,14 +430,14 @@ export default function HistoryPage() {
     try {
       setLoading(true);
       const data = await getInterviewHistory();
-      if (Array.isArray(data) && data.length > 0) {
+      if (Array.isArray(data)) {
         setSessions(data.map(mapDatabaseSession));
       } else {
-        setSessions(initialSessions);
+        setSessions([]);
       }
     } catch (err) {
       console.warn("Unable to fetch remote interview history:", err.message);
-      setSessions(initialSessions);
+      setSessions([]);
     } finally {
       setLoading(false);
     }

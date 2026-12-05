@@ -698,9 +698,9 @@ export default function AnalyticsPage() {
 
         <MetricCard
           title="Top Skill"
-          value="91%"
-          change="+9%"
-          description="Problem solving"
+          value={dbInterviews.length > 0 ? `${currentData.average}%` : "0%"}
+          change={dbInterviews.length > 0 ? "+9%" : "0%"}
+          description={dbInterviews.length > 0 ? "Overall performance" : "No sessions yet"}
           icon={EmojiEvents}
           delay={0.24}
         />
