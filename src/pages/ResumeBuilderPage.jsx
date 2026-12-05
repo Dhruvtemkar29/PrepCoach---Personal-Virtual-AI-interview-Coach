@@ -1075,7 +1075,7 @@ function ResumeBuilderPage() {
           </div>
 
           <div className="overflow-x-auto rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-glass)] p-3 sm:p-6">
-              <div className="resume-print-area mx-auto min-h-[1050px] w-full max-w-[794px] bg-white p-6 text-black shadow-xl sm:p-12 [&_h1]:text-black [&_h2]:text-black [&_h3]:text-black [&_p]:text-[#222] [&_span]:text-[#222] [&_li]:text-[#222]">
+              <div className="resume-print-area mx-auto min-h-[1050px] w-full max-w-[794px] bg-white p-6 !text-black shadow-xl sm:p-12 [&_h1]:!text-black [&_h2]:!text-black [&_h3]:!text-black [&_p]:!text-[#222] [&_span]:!text-[#222] [&_li]:!text-[#222]">
 
                 {/* Personal Header */}
                 <div className="border-b-2 border-[#333] pb-4 text-center">

@@ -119,11 +119,10 @@ function MetricCard({
         </div>
 
         <span
-          className={`flex items-center gap-1 rounded-full px-2 py-1 text-[10px] font-semibold ${
-            positive
+          className={`flex items-center gap-1 rounded-full px-2 py-1 text-[10px] font-semibold ${positive
               ? "bg-green-500/10 text-green-500"
               : "bg-red-500/10 text-red-500"
-          }`}
+            }`}
         >
           {positive ? (
             <TrendingUp fontSize="inherit" />
@@ -156,7 +155,7 @@ function PerformanceChart({ data }) {
     const x =
       padding +
       (index / Math.max(data.scores.length - 1, 1)) *
-        (width - padding * 2);
+      (width - padding * 2);
 
     const y =
       height -
@@ -473,11 +472,10 @@ function WeeklyActivity() {
                 duration: 0.7,
                 delay: index * 0.08,
               }}
-              className={`w-full max-w-10 rounded-t-lg ${
-                index === 5
+              className={`w-full max-w-10 rounded-t-lg ${index === 5
                   ? "bg-gradient-to-t from-red-700 to-red-400"
                   : "bg-gradient-to-t from-red-900/70 to-red-400/80"
-              }`}
+                }`}
               style={{
                 minHeight: item.hours > 0 ? "8px" : "0px",
               }}
@@ -593,13 +591,12 @@ export default function AnalyticsPage() {
     const selected = analyticsData[range];
 
     if (!dbInterviews.length) {
-      const average = Math.round(
-        selected.scores.reduce((sum, score) => sum + score, 0) /
-          selected.scores.length
-      );
       return {
-        ...selected,
-        average,
+        scores: [0],
+        labels: ["Start"],
+        interviews: 0,
+        hours: 0,
+        average: 0,
       };
     }
 

@@ -432,11 +432,10 @@ function WeeklyActivity() {
             key={index}
             title={active ? "Practice completed" : "No practice"}
             aria-label={active ? "Practice completed" : "No practice"}
-            className={`aspect-square rounded-md border ${
-              active
+            className={`aspect-square rounded-md border ${active
                 ? "border-red-500/30 bg-red-500/65"
                 : "border-[var(--border-color)] bg-[var(--input-bg)]"
-            }`}
+              }`}
           />
         ))}
       </div>
@@ -498,37 +497,37 @@ function RecentSessions({ onViewAll, items = [], onStartInterview }) {
           </div>
         ) : (
           displaySessions.map((session, index) => (
-          <div
-            key={`${session.role}-${index}`}
-            className="flex flex-wrap items-center justify-between gap-3 rounded-xl px-3 py-4 transition hover:bg-[var(--bg-glass-hover)]"
-          >
-            <div className="flex min-w-0 items-center gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-500/10 text-[#ff5555]">
-                <Psychology />
+            <div
+              key={`${session.role}-${index}`}
+              className="flex flex-wrap items-center justify-between gap-3 rounded-xl px-3 py-4 transition hover:bg-[var(--bg-glass-hover)]"
+            >
+              <div className="flex min-w-0 items-center gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-500/10 text-[#ff5555]">
+                  <Psychology />
+                </div>
+
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-semibold">
+                    {session.role}
+                  </p>
+
+                  <p className="mt-1 text-xs text-[var(--text-muted)]">
+                    {session.type} · {session.date}
+                  </p>
+                </div>
               </div>
 
-              <div className="min-w-0">
-                <p className="truncate text-sm font-semibold">
-                  {session.role}
+              <div className="text-right">
+                <p className="font-sora text-lg font-bold">
+                  {session.score}%
                 </p>
 
-                <p className="mt-1 text-xs text-[var(--text-muted)]">
-                  {session.type} · {session.date}
+                <p className="text-[10px] text-[#22c55e]">
+                  {session.status}
                 </p>
               </div>
             </div>
-
-            <div className="text-right">
-              <p className="font-sora text-lg font-bold">
-                {session.score}%
-              </p>
-
-              <p className="text-[10px] text-[#22c55e]">
-                {session.status}
-              </p>
-            </div>
-          </div>
-        ))
+          ))
         )}
       </div>
     </GlassCard>
@@ -645,7 +644,38 @@ export default function DashboardPage() {
   }, [user]);
 
   const computedStats = useMemo(() => {
-    if (!dbInterviews.length) return stats;
+    if (!dbInterviews.length) {
+      return [
+        {
+          label: "Total Interviews",
+          value: "0",
+          change: "0%",
+          detail: "start your first session",
+          icon: Psychology,
+        },
+        {
+          label: "Average Score",
+          value: "0%",
+          change: "0%",
+          detail: "across all sessions",
+          icon: EmojiEvents,
+        },
+        {
+          label: "Practice Hours",
+          value: "0",
+          change: "0%",
+          detail: "this month",
+          icon: AccessTime,
+        },
+        {
+          label: "Practice Streak",
+          value: "0 Days",
+          change: "Best: 0 days",
+          detail: "start practicing today!",
+          icon: LocalFireDepartment,
+        },
+      ];
+    }
 
     const total = dbInterviews.length;
     const scores = dbInterviews
@@ -699,11 +729,11 @@ export default function DashboardPage() {
       type: `${i.interview_type || "Technical"} Interview`,
       date: i.started_at
         ? new Date(i.started_at).toLocaleDateString("en-IN", {
-            day: "2-digit",
-            month: "short",
-            hour: "2-digit",
-            minute: "2-digit",
-          })
+          day: "2-digit",
+          month: "short",
+          hour: "2-digit",
+          minute: "2-digit",
+        })
         : "Recent",
       score: i.overall_score ? Math.round(Number(i.overall_score)) : 75,
       status: i.status === "completed" ? "Completed" : "In Progress",
