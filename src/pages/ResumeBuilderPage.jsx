@@ -1074,217 +1074,217 @@ function ResumeBuilderPage() {
             </button>
           </div>
 
-          <div className="overflow-x-auto rounded-2xl bg-[#e5e7eb] p-3 sm:p-6">
-            <div className="resume-print-area mx-auto min-h-[1050px] w-full max-w-[794px] bg-white p-6 text-[#222] shadow-xl sm:p-12">
+          <div className="overflow-x-auto rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-glass)] p-3 sm:p-6">
+              <div className="resume-print-area mx-auto min-h-[1050px] w-full max-w-[794px] bg-white p-6 text-black shadow-xl sm:p-12 [&_h1]:text-black [&_h2]:text-black [&_h3]:text-black [&_p]:text-[#222] [&_span]:text-[#222] [&_li]:text-[#222]">
 
-              {/* Personal Header */}
-              <div className="border-b-2 border-[#333] pb-4 text-center">
-                <h1 className="text-3xl font-bold tracking-wide text-[#171717]">
-                  {resume.personal.name || "YOUR NAME"}
-                </h1>
+                {/* Personal Header */}
+                <div className="border-b-2 border-[#333] pb-4 text-center">
+                  <h1 className="text-3xl font-bold tracking-wide text-[#171717]">
+                    {resume.personal.name || "YOUR NAME"}
+                  </h1>
 
-                {resume.personal.title && (
-                  <p className="mt-1 text-sm font-semibold text-[#444]">
-                    {resume.personal.title}
-                  </p>
+                  {resume.personal.title && (
+                    <p className="mt-1 text-sm font-semibold text-[#444]">
+                      {resume.personal.title}
+                    </p>
+                  )}
+
+                  <div className="mt-3 flex flex-wrap justify-center gap-x-3 gap-y-1 text-[11px] text-[#444]">
+                    {resume.personal.email && (
+                      <span>{resume.personal.email}</span>
+                    )}
+                    {resume.personal.phone && (
+                      <span>{resume.personal.phone}</span>
+                    )}
+                    {resume.personal.location && (
+                      <span>{resume.personal.location}</span>
+                    )}
+                  </div>
+
+                  <div className="mt-1 flex flex-wrap justify-center gap-x-3 gap-y-1 text-[11px] text-[#444]">
+                    {resume.personal.linkedin && <span>{resume.personal.linkedin}</span>}
+                    {resume.personal.github && <span>{resume.personal.github}</span>}
+                    {resume.personal.portfolio && <span>{resume.personal.portfolio}</span>}
+                  </div>
+                </div>
+
+                {/* Summary */}
+                {resume.summary.trim() && (
+                  <div className="resume-no-break">
+                    <h2 className="mb-2 mt-5 border-b border-[#555] pb-1 text-sm font-bold uppercase tracking-wide text-[#222]">
+                      Professional Summary
+                    </h2>
+                    <p className="whitespace-pre-line text-xs leading-relaxed text-[#333]">
+                      {resume.summary}
+                    </p>
+                  </div>
                 )}
 
-                <div className="mt-3 flex flex-wrap justify-center gap-x-3 gap-y-1 text-[11px] text-[#444]">
-                  {resume.personal.email && (
-                    <span>{resume.personal.email}</span>
-                  )}
-                  {resume.personal.phone && (
-                    <span>{resume.personal.phone}</span>
-                  )}
-                  {resume.personal.location && (
-                    <span>{resume.personal.location}</span>
-                  )}
-                </div>
-
-                <div className="mt-1 flex flex-wrap justify-center gap-x-3 gap-y-1 text-[11px] text-[#444]">
-                  {resume.personal.linkedin && <span>{resume.personal.linkedin}</span>}
-                  {resume.personal.github && <span>{resume.personal.github}</span>}
-                  {resume.personal.portfolio && <span>{resume.personal.portfolio}</span>}
-                </div>
-              </div>
-
-              {/* Summary */}
-              {resume.summary.trim() && (
-                <div className="resume-no-break">
-                  <h2 className="mb-2 mt-5 border-b border-[#555] pb-1 text-sm font-bold uppercase tracking-wide text-[#222]">
-                    Professional Summary
-                  </h2>
-                  <p className="whitespace-pre-line text-xs leading-relaxed text-[#333]">
-                    {resume.summary}
-                  </p>
-                </div>
-              )}
-
-              {/* Education */}
-              {resume.education.some((e) => e.degree || e.institution) && (
-                <div>
-                  <h2 className="mb-2 mt-5 border-b border-[#555] pb-1 text-sm font-bold uppercase tracking-wide text-[#222]">
-                    Education
-                  </h2>
-
-                  {resume.education.map((item, index) =>
-                    item.degree || item.institution ? (
-                      <div key={index} className="resume-no-break mb-3">
-                        <div className="flex flex-wrap justify-between gap-2">
-                          <p className="text-xs font-bold text-[#222]">
-                            {item.degree}
-                          </p>
-                          <p className="text-[11px] text-[#444]">
-                            {[item.start, item.end].filter(Boolean).join(" – ")}
-                          </p>
-                        </div>
-                        <p className="text-xs text-[#333]">
-                          {item.institution}
-                          {item.location ? `, ${item.location}` : ""}
-                        </p>
-                        {item.score && (
-                          <p className="mt-1 text-[11px] text-[#444]">
-                            CGPA / Percentage: {item.score}
-                          </p>
-                        )}
-                      </div>
-                    ) : null
-                  )}
-                </div>
-              )}
-
-              {/* Experience */}
-              {resume.experience.some((e) => e.role || e.company) && (
-                <div>
-                  <h2 className="mb-2 mt-5 border-b border-[#555] pb-1 text-sm font-bold uppercase tracking-wide text-[#222]">
-                    Experience
-                  </h2>
-
-                  {resume.experience.map((item, index) =>
-                    item.role || item.company ? (
-                      <div key={index} className="resume-no-break mb-3">
-                        <div className="flex flex-wrap justify-between gap-2">
-                          <p className="text-xs font-bold text-[#222]">
-                            {item.role}
-                          </p>
-                          <p className="text-[11px] text-[#444]">
-                            {[item.start, item.end].filter(Boolean).join(" – ")}
-                          </p>
-                        </div>
-
-                        <p className="text-xs italic text-[#444]">
-                          {item.company}
-                          {item.location ? `, ${item.location}` : ""}
-                        </p>
-
-                        {item.description && (
-                          <ul className="mt-1 list-disc space-y-1 pl-5">
-                            {item.description.split("\n").filter(Boolean).map((line, i) => (
-                              <li key={i} className="text-[11px] leading-relaxed text-[#333]">
-                                {line.replace(/^[-•*]\s*/, "")}
-                              </li>
-                            ))}
-                          </ul>
-                        )}
-                      </div>
-                    ) : null
-                  )}
-                </div>
-              )}
-
-              {/* Projects */}
-              {resume.projects.some((p) => p.name || p.description) && (
-                <div>
-                  <h2 className="mb-2 mt-5 border-b border-[#555] pb-1 text-sm font-bold uppercase tracking-wide text-[#222]">
-                    Projects
-                  </h2>
-
-                  {resume.projects.map((item, index) =>
-                    item.name || item.description ? (
-                      <div key={index} className="resume-no-break mb-3">
-                        <p className="text-xs font-bold text-[#222]">
-                          {item.name}
-                        </p>
-                        {item.technologies && (
-                          <p className="text-[11px] italic text-[#444]">
-                            Technologies: {item.technologies}
-                          </p>
-                        )}
-                        {item.description && (
-                          <p className="mt-1 whitespace-pre-line text-[11px] leading-relaxed text-[#333]">
-                            {item.description}
-                          </p>
-                        )}
-                        {item.link && (
-                          <p className="mt-1 text-[11px] text-[#444]">
-                            {item.link}
-                          </p>
-                        )}
-                      </div>
-                    ) : null
-                  )}
-                </div>
-              )}
-
-              {/* Skills */}
-              {Object.values(resume.skills).some((s) => s.trim()) && (
-                <div>
-                  <h2 className="mb-2 mt-5 border-b border-[#555] pb-1 text-sm font-bold uppercase tracking-wide text-[#222]">
-                    Technical Skills
-                  </h2>
-
-                  {[
-                    ["Programming Languages", resume.skills.languages],
-                    ["Frameworks & Libraries", resume.skills.frameworks],
-                    ["Databases", resume.skills.databases],
-                    ["Tools & Platforms", resume.skills.tools],
-                  ].map(([label, value]) =>
-                    value.trim() ? (
-                      <p key={label} className="mb-1 text-[11px] text-[#333]">
-                        <strong>{label}:</strong> {value}
-                      </p>
-                    ) : null
-                  )}
-                </div>
-              )}
-
-              {/* Other Sections */}
-              {[
-                ["Certifications", resume.certifications],
-                ["Achievements", resume.achievements],
-                ["Languages", resume.languages],
-                ["Extracurricular Activities", resume.activities],
-              ].map(([title, items]) => {
-                const filled = items.filter((item) => item.trim());
-
-                if (!filled.length) return null;
-
-                return (
-                  <div key={title}>
+                {/* Education */}
+                {resume.education.some((e) => e.degree || e.institution) && (
+                  <div>
                     <h2 className="mb-2 mt-5 border-b border-[#555] pb-1 text-sm font-bold uppercase tracking-wide text-[#222]">
-                      {title}
+                      Education
                     </h2>
 
-                    <ul className="list-disc space-y-1 pl-5">
-                      {filled.map((item, index) => (
-                        <li key={index} className="text-[11px] leading-relaxed text-[#333]">
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
+                    {resume.education.map((item, index) =>
+                      item.degree || item.institution ? (
+                        <div key={index} className="resume-no-break mb-3">
+                          <div className="flex flex-wrap justify-between gap-2">
+                            <p className="text-xs font-bold text-[#222]">
+                              {item.degree}
+                            </p>
+                            <p className="text-[11px] text-[#444]">
+                              {[item.start, item.end].filter(Boolean).join(" – ")}
+                            </p>
+                          </div>
+                          <p className="text-xs text-[#333]">
+                            {item.institution}
+                            {item.location ? `, ${item.location}` : ""}
+                          </p>
+                          {item.score && (
+                            <p className="mt-1 text-[11px] text-[#444]">
+                              CGPA / Percentage: {item.score}
+                            </p>
+                          )}
+                        </div>
+                      ) : null
+                    )}
                   </div>
-                );
-              })}
-            </div>
-          </div>
+                )}
 
-          <p className="text-center text-[10px] text-[var(--text-muted)] no-print">
-            Use Export PDF and select Save as PDF in your browser's print dialog.
-          </p>
-        </div>
+                {/* Experience */}
+                {resume.experience.some((e) => e.role || e.company) && (
+                  <div>
+                    <h2 className="mb-2 mt-5 border-b border-[#555] pb-1 text-sm font-bold uppercase tracking-wide text-[#222]">
+                      Experience
+                    </h2>
+
+                    {resume.experience.map((item, index) =>
+                      item.role || item.company ? (
+                        <div key={index} className="resume-no-break mb-3">
+                          <div className="flex flex-wrap justify-between gap-2">
+                            <p className="text-xs font-bold text-[#222]">
+                              {item.role}
+                            </p>
+                            <p className="text-[11px] text-[#444]">
+                              {[item.start, item.end].filter(Boolean).join(" – ")}
+                            </p>
+                          </div>
+
+                          <p className="text-xs italic text-[#444]">
+                            {item.company}
+                            {item.location ? `, ${item.location}` : ""}
+                          </p>
+
+                          {item.description && (
+                            <ul className="mt-1 list-disc space-y-1 pl-5">
+                              {item.description.split("\n").filter(Boolean).map((line, i) => (
+                                <li key={i} className="text-[11px] leading-relaxed text-[#333]">
+                                  {line.replace(/^[-•*]\s*/, "")}
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                        </div>
+                      ) : null
+                    )}
+                  </div>
+                )}
+
+                {/* Projects */}
+                {resume.projects.some((p) => p.name || p.description) && (
+                  <div>
+                    <h2 className="mb-2 mt-5 border-b border-[#555] pb-1 text-sm font-bold uppercase tracking-wide text-[#222]">
+                      Projects
+                    </h2>
+
+                    {resume.projects.map((item, index) =>
+                      item.name || item.description ? (
+                        <div key={index} className="resume-no-break mb-3">
+                          <p className="text-xs font-bold text-[#222]">
+                            {item.name}
+                          </p>
+                          {item.technologies && (
+                            <p className="text-[11px] italic text-[#444]">
+                              Technologies: {item.technologies}
+                            </p>
+                          )}
+                          {item.description && (
+                            <p className="mt-1 whitespace-pre-line text-[11px] leading-relaxed text-[#333]">
+                              {item.description}
+                            </p>
+                          )}
+                          {item.link && (
+                            <p className="mt-1 text-[11px] text-[#444]">
+                              {item.link}
+                            </p>
+                          )}
+                        </div>
+                      ) : null
+                    )}
+                  </div>
+                )}
+
+                {/* Skills */}
+                {Object.values(resume.skills).some((s) => s.trim()) && (
+                  <div>
+                    <h2 className="mb-2 mt-5 border-b border-[#555] pb-1 text-sm font-bold uppercase tracking-wide text-[#222]">
+                      Technical Skills
+                    </h2>
+
+                    {[
+                      ["Programming Languages", resume.skills.languages],
+                      ["Frameworks & Libraries", resume.skills.frameworks],
+                      ["Databases", resume.skills.databases],
+                      ["Tools & Platforms", resume.skills.tools],
+                    ].map(([label, value]) =>
+                      value.trim() ? (
+                        <p key={label} className="mb-1 text-[11px] text-[#333]">
+                          <strong>{label}:</strong> {value}
+                        </p>
+                      ) : null
+                    )}
+                  </div>
+                )}
+
+                {/* Other Sections */}
+                {[
+                  ["Certifications", resume.certifications],
+                  ["Achievements", resume.achievements],
+                  ["Languages", resume.languages],
+                  ["Extracurricular Activities", resume.activities],
+                ].map(([title, items]) => {
+                  const filled = items.filter((item) => item.trim());
+
+                  if (!filled.length) return null;
+
+                  return (
+                    <div key={title}>
+                      <h2 className="mb-2 mt-5 border-b border-[#555] pb-1 text-sm font-bold uppercase tracking-wide text-[#222]">
+                        {title}
+                      </h2>
+
+                      <ul className="list-disc space-y-1 pl-5">
+                        {filled.map((item, index) => (
+                          <li key={index} className="text-[11px] leading-relaxed text-[#333]">
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            <p className="text-center text-[10px] text-[var(--text-muted)] no-print">
+              Use Export PDF and select Save as PDF in your browser's print dialog.
+            </p>
+          </div>
       )}
-    </div>
-  );
+        </div>
+      );
 }
 
-export default ResumeBuilderPage;
+      export default ResumeBuilderPage;
