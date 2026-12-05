@@ -86,25 +86,25 @@ const skills = [
   {
     name: "Technical Knowledge",
     icon: <Code />,
-    progress: 72,
+    progress: 0,
     description: "Programming and technical concepts",
   },
   {
     name: "Problem Solving",
     icon: <Psychology />,
-    progress: 65,
+    progress: 0,
     description: "Logical thinking and coding practice",
   },
   {
     name: "Communication",
     icon: <RecordVoiceOver />,
-    progress: 58,
+    progress: 0,
     description: "Clarity and structured responses",
   },
   {
     name: "Interview Confidence",
     icon: <Work />,
-    progress: 76,
+    progress: 0,
     description: "Confidence during interview sessions",
   },
 ];

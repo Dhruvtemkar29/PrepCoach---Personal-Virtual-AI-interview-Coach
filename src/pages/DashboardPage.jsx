@@ -236,14 +236,18 @@ function ReadinessCard({ score = 0 }) {
 // PERFORMANCE CHART
 // --------------------------------------------------
 
-function PerformanceChart() {
+function PerformanceChart({ hasData = false }) {
   const [period, setPeriod] = useState("This week");
 
-  const data = performanceByPeriod[period];
+  const data = hasData
+    ? performanceByPeriod[period]
+    : performanceByPeriod[period].map((item) => ({ ...item, score: 0 }));
 
-  const average = Math.round(
-    data.reduce((total, item) => total + item.score, 0) / data.length
-  );
+  const average = hasData
+    ? Math.round(
+      data.reduce((total, item) => total + item.score, 0) / data.length
+    )
+    : 0;
 
   const points = data
     .map((item, index) => {
@@ -365,7 +369,11 @@ function PerformanceChart() {
 // SKILL BREAKDOWN
 // --------------------------------------------------
 
-function SkillBreakdown() {
+function SkillBreakdown({ hasData = false }) {
+  const displaySkills = hasData
+    ? skills
+    : skills.map((skill) => ({ ...skill, score: 0 }));
+
   return (
     <GlassCard className="h-full">
       <SectionHeading
@@ -374,7 +382,7 @@ function SkillBreakdown() {
       />
 
       <div className="mt-6 space-y-6">
-        {skills.map((skill, index) => {
+        {displaySkills.map((skill, index) => {
           const Icon = skill.icon;
 
           return (
@@ -433,8 +441,8 @@ function WeeklyActivity() {
             title={active ? "Practice completed" : "No practice"}
             aria-label={active ? "Practice completed" : "No practice"}
             className={`aspect-square rounded-md border ${active
-                ? "border-red-500/30 bg-red-500/65"
-                : "border-[var(--border-color)] bg-[var(--input-bg)]"
+              ? "border-red-500/30 bg-red-500/65"
+              : "border-[var(--border-color)] bg-[var(--input-bg)]"
               }`}
           />
         ))}
@@ -838,8 +846,8 @@ export default function DashboardPage() {
       {/* ANALYTICS */}
 
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
-        <PerformanceChart />
-        <SkillBreakdown />
+        <PerformanceChart hasData={dbInterviews.length > 0} />
+        <SkillBreakdown hasData={dbInterviews.length > 0} />
       </div>
 
       {/* ACTIVITY AND AI RECOMMENDATIONS */}
