@@ -759,12 +759,11 @@ export default function AnalyticsPage() {
         </div>
       </GlassCard>
 
-      {/* DEMO DATA NOTICE */}
-      <p className="text-center text-[10px] leading-relaxed text-[var(--text-muted)]">
-        Analytics currently displays illustrative sample data.
-        Real performance metrics and AI insights will be calculated
-        from completed interview sessions after backend integration.
-      </p>
+      {dbInterviews.length === 0 && (
+        <p className="text-center text-[10px] leading-relaxed text-[var(--text-muted)]">
+          Complete your first AI interview to populate live analytics and personalized insights.
+        </p>
+      )}
     </div>
   );
 }

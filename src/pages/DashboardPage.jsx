@@ -155,7 +155,7 @@ function SectionHeading({ title, subtitle, action }) {
 // INTERVIEW READINESS
 // --------------------------------------------------
 
-function ReadinessCard({ score = 78 }) {
+function ReadinessCard({ score = 0 }) {
   const currentScore = Math.max(10, Math.min(100, Math.round(Number(score) || 78)));
   const circumference = 2 * Math.PI * 48;
   const offset = circumference - (currentScore / 100) * circumference;
@@ -456,8 +456,8 @@ function WeeklyActivity() {
 // RECENT INTERVIEWS
 // --------------------------------------------------
 
-function RecentSessions({ onViewAll, items = [] }) {
-  const displaySessions = items && items.length > 0 ? items : sessions;
+function RecentSessions({ onViewAll, items = [], onStartInterview }) {
+  const displaySessions = items || [];
 
   return (
     <GlassCard>
@@ -477,7 +477,27 @@ function RecentSessions({ onViewAll, items = [] }) {
       />
 
       <div className="mt-4 space-y-1">
-        {displaySessions.map((session, index) => (
+        {displaySessions.length === 0 ? (
+          <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[var(--border-subtle)] px-4 py-8 text-center">
+            <p className="text-sm font-semibold text-[var(--text-primary)]">
+              No interviews completed yet
+            </p>
+            <p className="mt-1 max-w-sm text-xs text-[var(--text-muted)]">
+              Take your first AI mock interview to unlock your readiness score, personalized feedback, and progress tracking.
+            </p>
+            {onStartInterview && (
+              <button
+                type="button"
+                onClick={onStartInterview}
+                className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#ef4444] to-[#b91c1c] px-4 py-2 text-xs font-semibold text-white transition hover:opacity-90"
+              >
+                <PlayArrow fontSize="small" />
+                Start First Interview
+              </button>
+            )}
+          </div>
+        ) : (
+          displaySessions.map((session, index) => (
           <div
             key={`${session.role}-${index}`}
             className="flex flex-wrap items-center justify-between gap-3 rounded-xl px-3 py-4 transition hover:bg-[var(--bg-glass-hover)]"
@@ -508,7 +528,8 @@ function RecentSessions({ onViewAll, items = [] }) {
               </p>
             </div>
           </div>
-        ))}
+        ))
+        )}
       </div>
     </GlassCard>
   );
@@ -672,7 +693,7 @@ export default function DashboardPage() {
   }, [dbInterviews]);
 
   const recentSessionsList = useMemo(() => {
-    if (!dbInterviews.length) return sessions;
+    if (!dbInterviews.length) return [];
     return dbInterviews.slice(0, 4).map((i) => ({
       role: i.target_role || "Software Developer",
       type: `${i.interview_type || "Technical"} Interview`,
@@ -690,13 +711,13 @@ export default function DashboardPage() {
   }, [dbInterviews]);
 
   const readinessScore = useMemo(() => {
-    if (!dbInterviews.length) return 78;
+    if (!dbInterviews.length) return 0;
     const scores = dbInterviews
       .map((i) => Number(i.overall_score))
       .filter((s) => !isNaN(s) && s > 0);
     return scores.length
       ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length)
-      : 78;
+      : 0;
   }, [dbInterviews]);
 
   const handleStartInterview = () => {
@@ -809,6 +830,7 @@ export default function DashboardPage() {
       <RecentSessions
         items={recentSessionsList}
         onViewAll={handleViewHistory}
+        onStartInterview={handleStartInterview}
       />
 
       {/* DEMO DATA NOTICE */}
